@@ -1,10 +1,19 @@
 name: Release
 
 on:
-  push:
+  workflow_run:
+    workflows: ["CI"]
     branches:
       - main
+    types:
+      - completed
   workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Run release in dry-run mode"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -14,29 +23,46 @@ permissions:
 
 jobs:
   release:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release')
+    if: |
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - uses: actions/create-github-app-token@v1
+      - name: Generate GitHub App Token
         id: app-token
+        uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ secrets.BOT_ID }}
           private-key: ${{ secrets.BOT_SK }}
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: pnpm
 
-      - run: pnpm install
-      - run: pnpm test
-      - run: pnpm build
-      - run: pnpm semantic-release
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Release
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           NPM_CONFIG_PROVENANCE: "true"
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['dry-run'] == 'true' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            pnpm semantic-release --dry-run
+          else
+            pnpm semantic-release
+          fi
