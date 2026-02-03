@@ -284,8 +284,8 @@ pnpm build
 
 ## Contributing
 
-Contributions are welcome. If you want to contribute, open an issue or PR with context and expected behavior.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
-MIT (as specified in `package.json`). Add a `LICENSE` file if you plan to distribute.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
