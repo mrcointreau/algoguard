@@ -23,9 +23,9 @@ CLI to scan files for Algorand mnemonic leaks before commit or CI.
 
 ## Overview
 
-algoguard is a small, fast CLI that scans files for BIP39/Algorand mnemonic phrases. It tokenizes file content, detects long runs of BIP39 words, and (for 25-word Algorand mnemonics) can validate the checksum to reduce false positives.
+algoguard is a small, fast CLI that scans files for BIP39/Algorand mnemonic phrases. It tokenizes file content, detects long runs of BIP39 words and (for 25-word Algorand mnemonics) can validate the checksum to reduce false positives.
 
-It is designed for developer workflows such as pre-commit hooks, lint-staged, and CI pipelines to prevent accidental secret leaks. Configuration can live in `.algoguardrc.json` or `package.json`; when both are present, `.algoguardrc.json` takes precedence, and repo-root config is preferred over nested directories.
+It is designed for developer workflows such as pre-commit hooks, lint-staged and CI pipelines to prevent accidental secret leaks. Configuration can live in `.algoguardrc.json` or `package.json`; when both are present, `.algoguardrc.json` takes precedence and repo-root config is preferred over nested directories.
 
 ## Features
 
@@ -39,12 +39,26 @@ It is designed for developer workflows such as pre-commit hooks, lint-staged, an
 ### Prerequisites
 
 - Node.js >= 20
-- pnpm (recommended) or npm
+- pnpm (recommended), npm or yarn
 
 ### Install
 
 ```bash
 pnpm add -D algoguard
+# or
+npm install -D algoguard
+# or
+yarn add -D algoguard
+```
+
+### Run Without Installing
+
+```bash
+pnpm dlx algoguard src/index.ts
+# or
+npx algoguard src/index.ts
+# or
+yarn dlx algoguard src/index.ts
 ```
 
 ## Quick Start
@@ -188,7 +202,7 @@ Detects runs of BIP39 words in a string.
 - `text` (string): Text to scan
 - `threshold` (number): Minimum run length
 
-**Returns:** `Detection[]` with word count, line number, and words.
+**Returns:** `Detection[]` with word count, line number and words.
 
 **Example:**
 ```ts
@@ -249,7 +263,7 @@ const ok = validateAlgorandChecksum(words);
 ### pnpm minimumReleaseAge
 
 This project enables `minimumReleaseAge` to reduce supply-chain risk by avoiding very new package releases (allowing time for issues/CVEs to surface). If installs fail for packages released too recently, you can:
-- Add exceptions via `minimumReleaseAgeExclude`, or
+- Add exceptions via `minimumReleaseAgeExclude` or
 - Lower the `minimumReleaseAge` value.
 
 ## Release Process

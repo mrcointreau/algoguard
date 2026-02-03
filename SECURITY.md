@@ -28,7 +28,7 @@ When reporting a vulnerability, please include:
 - **Steps to Reproduce**: Detailed steps to reproduce the issue
 - **Affected Versions**: Which versions are affected
 - **Possible Fix**: If you have suggestions for fixing the issue
-- **References**: Any relevant CVEs, articles, or references
+- **References**: Any relevant CVEs, articles or references
 
 ### What to Expect
 
@@ -42,7 +42,7 @@ When reporting a vulnerability, please include:
 
 We support safe harbor for security researchers who:
 
-- Make a good faith effort to avoid privacy violations, destruction of data, and interruption or degradation of our services
+- Make a good faith effort to avoid privacy violations, destruction of data and interruption or degradation of our services
 - Only interact with accounts you own or with explicit permission of the account holder
 - Do not exploit a security issue for purposes other than verification
 - Report vulnerabilities promptly and provide reasonable time for resolution
