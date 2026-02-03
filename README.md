@@ -4,21 +4,22 @@ CLI to scan files for Algorand mnemonic leaks before commit or CI.
 
 ## Table of Contents
 
-- Overview
-- Features
-- Installation
-- Quick Start
-- Usage
-- Configuration
-- CLI Reference
-- Exit Codes
-- Integration Examples
-- API Reference
-- Security Notes
-- Troubleshooting
-- Development
-- Contributing
-- License
+- [Overview](#overview)
+- [Features](#features)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [CLI Reference](#cli-reference)
+- [Exit Codes](#exit-codes)
+- [Integration Examples](#integration-examples)
+- [API Reference](#api-reference)
+- [Security Notes](#security-notes)
+- [Troubleshooting](#troubleshooting)
+- [Release Process](#release-process)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Overview
 
